@@ -143,7 +143,7 @@ fi
 # Start the clock face UI (renders straight to /dev/fb0). Falls back to the fbtest pattern
 # if the binary is absent. Runs in the background so this init keeps the gadget alive.
 if [ -x /bin/clockface ]; then
-	/bin/clockface > /tmp/clockface.log 2>&1 &
+	/bin/clockface -i /usr/share/fonts/clock/InterVariable.ttf -g /usr/share/fonts/clock/SpaceGrotesk.ttf > /tmp/clockface.log 2>&1 &
 	log "clockface started (pid $!)"
 elif [ -x /bin/fbtest ]; then
 	if /bin/fbtest 1 >/dev/null 2>&1; then log "fbtest drawn to /dev/fb0"; else log "fbtest failed (no /dev/fb0?)"; fi

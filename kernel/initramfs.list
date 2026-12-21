@@ -9,8 +9,9 @@ file /bin/clockface /home/user/clock-build/initramfs-src/bb/bin/clockface 0755 0
 dir /usr 0755 0 0
 dir /usr/share 0755 0 0
 dir /usr/share/fonts 0755 0 0
-dir /usr/share/fonts/inter 0755 0 0
-file /usr/share/fonts/inter/InterVariable.ttf /home/user/clock-build/initramfs-src/rootadd/usr/share/fonts/inter/InterVariable.ttf 0644 0 0
+dir /usr/share/fonts/clock 0755 0 0
+file /usr/share/fonts/clock/InterVariable.ttf /home/user/clock-build/initramfs-src/rootadd/usr/share/fonts/clock/InterVariable.ttf 0644 0 0
+file /usr/share/fonts/clock/SpaceGrotesk.ttf /home/user/clock-build/initramfs-src/rootadd/usr/share/fonts/clock/SpaceGrotesk.ttf 0644 0 0
 file /init /home/user/clock-build/initramfs/init 0755 0 0
 dir /sbin 0755 0 0
 slink /sbin/multi_init /init 0777 0 0
