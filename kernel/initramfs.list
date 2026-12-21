@@ -4,6 +4,7 @@ nod /dev/null 0666 0 0 c 1 3
 dir /bin 0755 0 0
 file /bin/busybox /home/user/clock-build/initramfs-src/bb/bin/busybox 0755 0 0
 slink /bin/sh busybox 0777 0 0
+file /bin/fbtest /home/user/clock-build/initramfs-src/bb/bin/fbtest 0755 0 0
 file /init /home/user/clock-build/initramfs/init 0755 0 0
 dir /sbin 0755 0 0
 slink /sbin/multi_init /init 0777 0 0

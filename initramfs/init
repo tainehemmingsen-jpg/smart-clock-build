@@ -140,6 +140,12 @@ if ! grep -qw clock.shell /proc/cmdline; then
 	log "falling back to the initramfs shell"
 fi
 
+# Dev: if a framebuffer test binary is present, draw it so the screen itself proves
+# /dev/fb0 works under this kernel (patch 0004). Harmless once removed from the initramfs.
+if [ -x /bin/fbtest ]; then
+	if /bin/fbtest 1 >/dev/null 2>&1; then log "fbtest drawn to /dev/fb0"; else log "fbtest failed (no /dev/fb0?)"; fi
+fi
+
 # Fallback / rescue shell. Reboot into the normal boot slot on a hang.
 [ -e /dev/watchdog ] && watchdog -t 5 -T 30 /dev/watchdog && log "watchdog armed (30s)"
 ifconfig usb0 192.168.7.2 netmask 255.255.255.0 up 2>/dev/null && log "usb0 up 192.168.7.2"
