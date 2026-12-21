@@ -140,9 +140,12 @@ if ! grep -qw clock.shell /proc/cmdline; then
 	log "falling back to the initramfs shell"
 fi
 
-# Dev: if a framebuffer test binary is present, draw it so the screen itself proves
-# /dev/fb0 works under this kernel (patch 0004). Harmless once removed from the initramfs.
-if [ -x /bin/fbtest ]; then
+# Start the clock face UI (renders straight to /dev/fb0). Falls back to the fbtest pattern
+# if the binary is absent. Runs in the background so this init keeps the gadget alive.
+if [ -x /bin/clockface ]; then
+	/bin/clockface > /tmp/clockface.log 2>&1 &
+	log "clockface started (pid $!)"
+elif [ -x /bin/fbtest ]; then
 	if /bin/fbtest 1 >/dev/null 2>&1; then log "fbtest drawn to /dev/fb0"; else log "fbtest failed (no /dev/fb0?)"; fi
 fi
 
